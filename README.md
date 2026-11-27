@@ -85,7 +85,7 @@ supervisor, and more workers need more supervision, not less.
 
 ```bash
 pip install -e ".[dev,app]"     # or: make install
-make test                       # 5 passing tests
+make test                       # 24 passing tests
 extracteval run tasks/invoices.yaml
 streamlit run src/extracteval/app.py
 ```
@@ -145,7 +145,7 @@ extracteval/
 │   ├── report.py             # terminal tables + leaderboards + routing summary
 │   ├── cli.py                # run / compare / try
 │   └── app.py                # Streamlit dashboard
-├── tests/                    # pytest (scoring + schema)
+├── tests/                    # pytest (CLI, confidence, schema, scoring, validation)
 └── .github/workflows/ci.yml  # tests + CLI smoke test on every push
 ```
 
