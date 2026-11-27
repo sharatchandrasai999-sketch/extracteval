@@ -64,6 +64,10 @@ def run_eval(task: Task, provider: str = "mock", model: str | None = None) -> di
 def compare(task: Task, specs: list[tuple[str, str | None]]) -> list[dict]:
     """specs: list of (provider, model). Returns a leaderboard sorted by
     exact_match desc, then cost asc."""
+    # Fail fast on a typo'd provider name before any eval runs (and before
+    # any API cost is spent) - get_provider names the bad one and the known ones.
+    for provider, _model in specs:
+        get_provider(provider)
     results = []
     for provider, model in specs:
         res = run_eval(task, provider=provider, model=model)

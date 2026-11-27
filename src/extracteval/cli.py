@@ -44,7 +44,11 @@ def cmd_run(args):
 def cmd_compare(args):
     task = load_task(args.task)
     specs = _parse_specs(args.providers)
-    board = compare(task, specs)
+    try:
+        board = compare(task, specs)
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
+        sys.exit(2)
     os.makedirs(RESULTS_DIR, exist_ok=True)
     with open(os.path.join(RESULTS_DIR, f"{task.name}_leaderboard.json"), "w") as fh:
         json.dump(board, fh, indent=2)

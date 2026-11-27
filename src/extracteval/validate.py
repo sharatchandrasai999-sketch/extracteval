@@ -53,11 +53,23 @@ def _positive(v):
     return n is not None and n > 0
 
 
+_DATE_FORMATS = ("%Y-%m-%d", "%d %b %Y", "%B %d, %Y", "%m/%d/%Y")
+
+
+def _parse_date(v):
+    """Parse a date in any format the extractor may produce; None if unparseable."""
+    for fmt in _DATE_FORMATS:
+        try:
+            return datetime.strptime(str(v).strip(), fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
 @row_rule("not_future")
 def _not_future(v):
-    try:
-        d = datetime.strptime(str(v), "%Y-%m-%d").date()
-    except (ValueError, TypeError):
+    d = _parse_date(v)
+    if d is None:
         return False
     return d <= date.today()
 
