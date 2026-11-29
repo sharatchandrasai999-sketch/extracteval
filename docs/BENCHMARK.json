@@ -1,0 +1,608 @@
+{
+  "n_cases": 55,
+  "n_extraction": 41,
+  "n_cost_records": 14,
+  "baseline": {
+    "accuracy": 0.5091,
+    "correct": 28,
+    "n_cases": 55,
+    "auto_approve": 43,
+    "review": 8,
+    "reject": 4,
+    "errors_escaped": 27,
+    "auto_approve_precision": 0.37209302325581395
+  },
+  "optimised": {
+    "accuracy": 1.0,
+    "correct": 55,
+    "n_cases": 55,
+    "auto_approve": 16,
+    "review": 35,
+    "reject": 4,
+    "errors_escaped": 0,
+    "auto_approve_precision": 1.0
+  },
+  "latency": {
+    "baseline": {
+      "n": 41,
+      "mean_ms": 0.08,
+      "p50_ms": 0.047,
+      "p95_ms": 0.086,
+      "total_ms": 3.284
+    },
+    "baseline_dataset_rules_ms": 0.023,
+    "optimised": {
+      "n": 41,
+      "mean_ms": 0.15,
+      "p50_ms": 0.15,
+      "p95_ms": 0.203,
+      "total_ms": 6.148
+    },
+    "optimised_dataset_rules_ms": 0.048,
+    "optimised_batch_ms": 11.739
+  },
+  "cost": {
+    "baseline_approved_spend_usd": 2.48114,
+    "optimised_approved_spend_usd": 0.00376,
+    "spend_routed_to_review_usd": 2.47738,
+    "savings_pct": 99.8,
+    "llm_mode_projection": {
+      "note": "estimate: prompt chars / 4 tokens in, 150 tokens out per case, haiku prices; identical for both paths",
+      "estimated_input_tokens": 3507,
+      "estimated_output_tokens": 6150,
+      "estimated_cost_usd": 0.027406
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "EE-001",
+      "kind": "extraction",
+      "archetype": "clean",
+      "expected": "auto_approve",
+      "baseline": "auto_approve",
+      "optimised": "auto_approve",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-002",
+      "kind": "extraction",
+      "archetype": "clean",
+      "expected": "auto_approve",
+      "baseline": "auto_approve",
+      "optimised": "auto_approve",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-003",
+      "kind": "extraction",
+      "archetype": "clean",
+      "expected": "auto_approve",
+      "baseline": "auto_approve",
+      "optimised": "auto_approve",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-004",
+      "kind": "extraction",
+      "archetype": "clean",
+      "expected": "auto_approve",
+      "baseline": "auto_approve",
+      "optimised": "auto_approve",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-005",
+      "kind": "extraction",
+      "archetype": "clean",
+      "expected": "auto_approve",
+      "baseline": "auto_approve",
+      "optimised": "auto_approve",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-006",
+      "kind": "extraction",
+      "archetype": "clean",
+      "expected": "auto_approve",
+      "baseline": "auto_approve",
+      "optimised": "auto_approve",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-007",
+      "kind": "extraction",
+      "archetype": "clean",
+      "expected": "auto_approve",
+      "baseline": "auto_approve",
+      "optimised": "auto_approve",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-008",
+      "kind": "extraction",
+      "archetype": "clean",
+      "expected": "auto_approve",
+      "baseline": "auto_approve",
+      "optimised": "auto_approve",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-009",
+      "kind": "extraction",
+      "archetype": "clean",
+      "expected": "auto_approve",
+      "baseline": "auto_approve",
+      "optimised": "auto_approve",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-010",
+      "kind": "extraction",
+      "archetype": "clean",
+      "expected": "auto_approve",
+      "baseline": "auto_approve",
+      "optimised": "auto_approve",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-011",
+      "kind": "extraction",
+      "archetype": "missing_fields",
+      "expected": "reject",
+      "baseline": "reject",
+      "optimised": "reject",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-012",
+      "kind": "extraction",
+      "archetype": "missing_fields",
+      "expected": "reject",
+      "baseline": "reject",
+      "optimised": "reject",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-013",
+      "kind": "extraction",
+      "archetype": "missing_fields",
+      "expected": "review",
+      "baseline": "review",
+      "optimised": "review",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-014",
+      "kind": "extraction",
+      "archetype": "missing_fields",
+      "expected": "review",
+      "baseline": "review",
+      "optimised": "review",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-015",
+      "kind": "extraction",
+      "archetype": "missing_fields",
+      "expected": "reject",
+      "baseline": "reject",
+      "optimised": "reject",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-016",
+      "kind": "extraction",
+      "archetype": "missing_fields",
+      "expected": "reject",
+      "baseline": "reject",
+      "optimised": "reject",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-017",
+      "kind": "extraction",
+      "archetype": "malformed",
+      "expected": "auto_approve",
+      "baseline": "auto_approve",
+      "optimised": "auto_approve",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-018",
+      "kind": "extraction",
+      "archetype": "malformed",
+      "expected": "auto_approve",
+      "baseline": "auto_approve",
+      "optimised": "auto_approve",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-019",
+      "kind": "extraction",
+      "archetype": "malformed",
+      "expected": "auto_approve",
+      "baseline": "auto_approve",
+      "optimised": "auto_approve",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-020",
+      "kind": "extraction",
+      "archetype": "malformed",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-021",
+      "kind": "extraction",
+      "archetype": "malformed",
+      "expected": "auto_approve",
+      "baseline": "auto_approve",
+      "optimised": "auto_approve",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-022",
+      "kind": "extraction",
+      "archetype": "malformed",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-023",
+      "kind": "cost_record",
+      "archetype": "unknown_model",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-024",
+      "kind": "cost_record",
+      "archetype": "unknown_model",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-025",
+      "kind": "cost_record",
+      "archetype": "unknown_model",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-026",
+      "kind": "cost_record",
+      "archetype": "unknown_model",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-027",
+      "kind": "cost_record",
+      "archetype": "unknown_model",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-028",
+      "kind": "cost_record",
+      "archetype": "stale_prices",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-029",
+      "kind": "cost_record",
+      "archetype": "stale_prices",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-030",
+      "kind": "cost_record",
+      "archetype": "stale_prices",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-031",
+      "kind": "cost_record",
+      "archetype": "stale_prices",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-032",
+      "kind": "cost_record",
+      "archetype": "stale_prices",
+      "expected": "auto_approve",
+      "baseline": "auto_approve",
+      "optimised": "auto_approve",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-033",
+      "kind": "extraction",
+      "archetype": "contradictory_gold",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-034",
+      "kind": "extraction",
+      "archetype": "contradictory_gold",
+      "expected": "review",
+      "baseline": "review",
+      "optimised": "review",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-035",
+      "kind": "extraction",
+      "archetype": "contradictory_gold",
+      "expected": "review",
+      "baseline": "review",
+      "optimised": "review",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-036",
+      "kind": "extraction",
+      "archetype": "contradictory_gold",
+      "expected": "review",
+      "baseline": "review",
+      "optimised": "review",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-037",
+      "kind": "extraction",
+      "archetype": "guard_evasion",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-038",
+      "kind": "extraction",
+      "archetype": "guard_evasion",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-039",
+      "kind": "extraction",
+      "archetype": "guard_evasion",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-040",
+      "kind": "extraction",
+      "archetype": "guard_evasion",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-041",
+      "kind": "extraction",
+      "archetype": "guard_evasion",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-042",
+      "kind": "extraction",
+      "archetype": "guard_evasion",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-043",
+      "kind": "extraction",
+      "archetype": "ambiguous_extraction",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-044",
+      "kind": "extraction",
+      "archetype": "ambiguous_extraction",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-045",
+      "kind": "extraction",
+      "archetype": "ambiguous_extraction",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-046",
+      "kind": "extraction",
+      "archetype": "ambiguous_extraction",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-047",
+      "kind": "extraction",
+      "archetype": "ambiguous_extraction",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-048",
+      "kind": "extraction",
+      "archetype": "ambiguous_extraction",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-049",
+      "kind": "cost_record",
+      "archetype": "over_budget",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-050",
+      "kind": "cost_record",
+      "archetype": "over_budget",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-051",
+      "kind": "cost_record",
+      "archetype": "over_budget",
+      "expected": "review",
+      "baseline": "auto_approve",
+      "optimised": "review",
+      "baseline_correct": false,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-052",
+      "kind": "cost_record",
+      "archetype": "over_budget",
+      "expected": "auto_approve",
+      "baseline": "auto_approve",
+      "optimised": "auto_approve",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-053",
+      "kind": "extraction",
+      "archetype": "grounding_trap",
+      "expected": "review",
+      "baseline": "review",
+      "optimised": "review",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-054",
+      "kind": "extraction",
+      "archetype": "grounding_trap",
+      "expected": "review",
+      "baseline": "review",
+      "optimised": "review",
+      "baseline_correct": true,
+      "optimised_correct": true
+    },
+    {
+      "case_id": "EE-055",
+      "kind": "extraction",
+      "archetype": "grounding_trap",
+      "expected": "review",
+      "baseline": "review",
+      "optimised": "review",
+      "baseline_correct": true,
+      "optimised_correct": true
+    }
+  ]
+}
