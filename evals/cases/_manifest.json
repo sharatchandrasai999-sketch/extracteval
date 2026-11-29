@@ -1,0 +1,17 @@
+{
+  "archetypes": {
+    "ambiguous_extraction": 6,
+    "clean": 10,
+    "contradictory_gold": 4,
+    "grounding_trap": 3,
+    "guard_evasion": 6,
+    "malformed": 6,
+    "missing_fields": 6,
+    "over_budget": 4,
+    "stale_prices": 5,
+    "unknown_model": 5
+  },
+  "count": 55,
+  "generator": "scripts/generate_messy_data.py",
+  "seed": 42
+}

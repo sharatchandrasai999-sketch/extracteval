@@ -1,0 +1,26 @@
+{
+  "archetype": "over_budget",
+  "case_id": "EE-051",
+  "ground_truth": {
+    "cost_matches": true,
+    "cost_verifiable": true,
+    "expected_verdict": "review",
+    "over_budget": true,
+    "true_cost_usd": 0.21
+  },
+  "kind": "cost_record",
+  "model": "claude-sonnet-4-6",
+  "provider": "anthropic",
+  "recorded": {
+    "calls": [
+      {
+        "input_tokens": 20000,
+        "output_tokens": 10000,
+        "recorded_cost_usd": 0.21
+      }
+    ],
+    "recorded_total_cost_usd": 0.21
+  },
+  "recorded_source": "record",
+  "task": "invoices"
+}
