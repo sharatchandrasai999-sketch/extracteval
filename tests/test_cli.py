@@ -1,4 +1,5 @@
 """Tests for CLI input handling."""
+
 import argparse
 import json
 from pathlib import Path
@@ -14,8 +15,7 @@ TASK = Path(__file__).resolve().parent.parent / "tasks" / "invoices.yaml"
 
 
 def _args(text):
-    return argparse.Namespace(task=str(TASK), text=text,
-                              provider="mock", model=None)
+    return argparse.Namespace(task=str(TASK), text=text, provider="mock", model=None)
 
 
 def test_try_warns_on_empty_text(capsys):
@@ -53,11 +53,12 @@ def test_compare_prints_leaderboard(capsys, tmp_path, monkeypatch):
     assert "Leaderboard" in out
     assert "invoices" in out
 
+
 def test_compare_validates_providers_before_any_eval(monkeypatch):
     from extracteval import runner
+
     calls = []
-    monkeypatch.setattr(runner, "run_eval",
-                        lambda *a, **k: calls.append(1) or {"metrics": {}})
+    monkeypatch.setattr(runner, "run_eval", lambda *a, **k: calls.append(1) or {"metrics": {}})
     task = load_task(TASK)
     with pytest.raises(ValueError, match="bogus"):
         compare(task, [("mock", None), ("bogus", None)])
@@ -65,6 +66,7 @@ def test_compare_validates_providers_before_any_eval(monkeypatch):
     monkeypatch.undo()
     board = compare(task, [("mock", None)])
     assert len(board) == 1 and board[0]["provider"] == "mock"
+
 
 def test_compare_cli_rejects_unknown_provider_cleanly(capsys, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
