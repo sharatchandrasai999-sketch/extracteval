@@ -7,3 +7,4 @@ venv/
 build/
 dist/
 results/*_2*.json
+data/*.db

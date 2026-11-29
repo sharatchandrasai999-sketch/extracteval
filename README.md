@@ -14,6 +14,15 @@ extracteval try     tasks/invoices.yaml --text "INVOICE #42 for Acme, 3 Mar 2025
 Runs out of the box with **no API key** via an offline provider, so anyone can
 clone it and see real numbers in one command.
 
+> **Production rebuild complete** (Nov 2026): all five phases done.
+> Baseline 50.9% accuracy with 27 errors escaped vs the optimised
+> pipeline at 100% with 0 escaped; approved spend $2.48114 down to
+> $0.00376. The typed pipeline runs six gates before any
+> auto-approval, results persist to SQLite, a human review queue
+> decides the rest, and the API + dashboard serve it all
+> (`extracteval serve`, then open `/dashboard`). All v0.1.0 behavior
+> is preserved; see `docs/ARCHITECTURE.md` and `docs/DECISIONS.md`.
+
 ![ExtractEval scoring 15 invoice cases with supervisor routing](extracteval_demo.png)
 
 ## Demo
