@@ -1,0 +1,49 @@
+{
+  "archetype": "malformed",
+  "case_id": "EE-019",
+  "expected": {
+    "customer": "Northwind Traders",
+    "date": "2025-05-20",
+    "invoice_number": "5019",
+    "total": 1299.99
+  },
+  "ground_truth": {
+    "all_correct": true,
+    "ambiguous_fields": [],
+    "cost_matches": true,
+    "cost_verifiable": true,
+    "expected_verdict": "auto_approve",
+    "gold_violations": [],
+    "grounded": {
+      "customer": true,
+      "date": true,
+      "invoice_number": true,
+      "total": true
+    },
+    "over_budget": false
+  },
+  "kind": "extraction",
+  "provider": "mock",
+  "recorded": {
+    "confidence": 1.0,
+    "cost_usd": 0.0,
+    "decision": "auto_approve",
+    "predicted": {
+      "customer": "Northwind Traders",
+      "date": "2025-05-20",
+      "invoice_number": "5019",
+      "total": 1299.99
+    },
+    "scores": {
+      "_all": true,
+      "customer": true,
+      "date": true,
+      "invoice_number": true,
+      "total": true
+    },
+    "violations": []
+  },
+  "recorded_source": "mock",
+  "task": "invoices",
+  "text": "INVOICE #5019\nBilled to: Northwind Traders\nDate: 2025-05-20\nTotal: USD 1,299.99"
+}

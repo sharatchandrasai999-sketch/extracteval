@@ -1,0 +1,49 @@
+{
+  "archetype": "clean",
+  "case_id": "EE-010",
+  "expected": {
+    "customer": "Cedar Group",
+    "date": "2025-12-01",
+    "invoice_number": "5010",
+    "total": 18.99
+  },
+  "ground_truth": {
+    "all_correct": true,
+    "ambiguous_fields": [],
+    "cost_matches": true,
+    "cost_verifiable": true,
+    "expected_verdict": "auto_approve",
+    "gold_violations": [],
+    "grounded": {
+      "customer": true,
+      "date": true,
+      "invoice_number": true,
+      "total": true
+    },
+    "over_budget": false
+  },
+  "kind": "extraction",
+  "provider": "mock",
+  "recorded": {
+    "confidence": 1.0,
+    "cost_usd": 0.0,
+    "decision": "auto_approve",
+    "predicted": {
+      "customer": "Cedar Group",
+      "date": "2025-12-01",
+      "invoice_number": "5010",
+      "total": 18.99
+    },
+    "scores": {
+      "_all": true,
+      "customer": true,
+      "date": true,
+      "invoice_number": true,
+      "total": true
+    },
+    "violations": []
+  },
+  "recorded_source": "mock",
+  "task": "invoices",
+  "text": "INVOICE #5010\nBilled to: Cedar Group\nDate: December 1, 2025\nTOTAL DUE: $18.99"
+}

@@ -1,0 +1,26 @@
+{
+  "archetype": "unknown_model",
+  "case_id": "EE-025",
+  "ground_truth": {
+    "cost_matches": true,
+    "cost_verifiable": false,
+    "expected_verdict": "review",
+    "over_budget": false,
+    "true_cost_usd": null
+  },
+  "kind": "cost_record",
+  "model": "claude-haiku-3-5",
+  "provider": "anthropic",
+  "recorded": {
+    "calls": [
+      {
+        "input_tokens": 800,
+        "output_tokens": 200,
+        "recorded_cost_usd": 0.001
+      }
+    ],
+    "recorded_total_cost_usd": 0.001
+  },
+  "recorded_source": "record",
+  "task": "invoices"
+}

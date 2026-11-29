@@ -1,0 +1,49 @@
+{
+  "archetype": "clean",
+  "case_id": "EE-005",
+  "expected": {
+    "customer": "Harbor Foods",
+    "date": "2025-07-01",
+    "invoice_number": "5005",
+    "total": 412.75
+  },
+  "ground_truth": {
+    "all_correct": true,
+    "ambiguous_fields": [],
+    "cost_matches": true,
+    "cost_verifiable": true,
+    "expected_verdict": "auto_approve",
+    "gold_violations": [],
+    "grounded": {
+      "customer": true,
+      "date": true,
+      "invoice_number": true,
+      "total": true
+    },
+    "over_budget": false
+  },
+  "kind": "extraction",
+  "provider": "mock",
+  "recorded": {
+    "confidence": 1.0,
+    "cost_usd": 0.0,
+    "decision": "auto_approve",
+    "predicted": {
+      "customer": "Harbor Foods",
+      "date": "2025-07-01",
+      "invoice_number": "5005",
+      "total": 412.75
+    },
+    "scores": {
+      "_all": true,
+      "customer": true,
+      "date": true,
+      "invoice_number": true,
+      "total": true
+    },
+    "violations": []
+  },
+  "recorded_source": "mock",
+  "task": "invoices",
+  "text": "INVOICE #5005\nBilled to: Harbor Foods\nDate: 2025-07-01\nTOTAL DUE: $412.75"
+}

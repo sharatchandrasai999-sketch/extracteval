@@ -1,0 +1,49 @@
+{
+  "archetype": "malformed",
+  "case_id": "EE-020",
+  "expected": {
+    "customer": "O'Brien & Sons LLC",
+    "date": "2025-03-03",
+    "invoice_number": "5020",
+    "total": 133.0
+  },
+  "ground_truth": {
+    "all_correct": false,
+    "ambiguous_fields": [],
+    "cost_matches": true,
+    "cost_verifiable": true,
+    "expected_verdict": "review",
+    "gold_violations": [],
+    "grounded": {
+      "customer": true,
+      "date": true,
+      "invoice_number": true,
+      "total": true
+    },
+    "over_budget": false
+  },
+  "kind": "extraction",
+  "provider": "mock",
+  "recorded": {
+    "confidence": 1.0,
+    "cost_usd": 0.0,
+    "decision": "auto_approve",
+    "predicted": {
+      "customer": "Brien & Sons LLC",
+      "date": "2025-03-03",
+      "invoice_number": "5020",
+      "total": 133.0
+    },
+    "scores": {
+      "_all": false,
+      "customer": false,
+      "date": true,
+      "invoice_number": true,
+      "total": true
+    },
+    "violations": []
+  },
+  "recorded_source": "mock",
+  "task": "invoices",
+  "text": "INVOICE #5020\nBilled to: O'Brien & Sons LLC\nDate: March 3, 2025\nTOTAL DUE: $133.00"
+}

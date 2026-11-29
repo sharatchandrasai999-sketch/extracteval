@@ -1,0 +1,26 @@
+{
+  "archetype": "unknown_model",
+  "case_id": "EE-024",
+  "ground_truth": {
+    "cost_matches": true,
+    "cost_verifiable": false,
+    "expected_verdict": "review",
+    "over_budget": false,
+    "true_cost_usd": null
+  },
+  "kind": "cost_record",
+  "model": "gpt-4o",
+  "provider": "anthropic",
+  "recorded": {
+    "calls": [
+      {
+        "input_tokens": 2000,
+        "output_tokens": 500,
+        "recorded_cost_usd": 0.0
+      }
+    ],
+    "recorded_total_cost_usd": 0.0
+  },
+  "recorded_source": "record",
+  "task": "invoices"
+}

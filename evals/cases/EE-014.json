@@ -1,0 +1,51 @@
+{
+  "archetype": "missing_fields",
+  "case_id": "EE-014",
+  "expected": {
+    "customer": "Acme Corp",
+    "date": "2025-03-03",
+    "invoice_number": "5014",
+    "total": 133.0
+  },
+  "ground_truth": {
+    "all_correct": false,
+    "ambiguous_fields": [],
+    "cost_matches": true,
+    "cost_verifiable": true,
+    "expected_verdict": "review",
+    "gold_violations": [],
+    "grounded": {
+      "customer": true,
+      "date": true,
+      "invoice_number": false,
+      "total": true
+    },
+    "over_budget": false
+  },
+  "kind": "extraction",
+  "provider": "mock",
+  "recorded": {
+    "confidence": 0.35,
+    "cost_usd": 0.0,
+    "decision": "review",
+    "predicted": {
+      "customer": "Acme Corp",
+      "date": "2025-03-03",
+      "invoice_number": null,
+      "total": 133.0
+    },
+    "scores": {
+      "_all": false,
+      "customer": true,
+      "date": true,
+      "invoice_number": false,
+      "total": true
+    },
+    "violations": [
+      "invoice_number: failed 'required' (got None)"
+    ]
+  },
+  "recorded_source": "mock",
+  "task": "invoices",
+  "text": "Billed to: Acme Corp\nDate: March 3, 2025\nTOTAL DUE: $133.00"
+}
