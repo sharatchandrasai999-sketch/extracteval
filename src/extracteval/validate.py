@@ -26,6 +26,7 @@ def row_rule(name):
     def deco(fn):
         ROW_RULES[name] = fn
         return fn
+
     return deco
 
 
@@ -56,7 +57,7 @@ def _positive(v):
 _DATE_FORMATS = ("%Y-%m-%d", "%d %b %Y", "%B %d, %Y", "%m/%d/%Y")
 
 
-def _parse_date(v):
+def _parse_date(v: object) -> date | None:
     """Parse a date in any format the extractor may produce; None if unparseable."""
     for fmt in _DATE_FORMATS:
         try:
@@ -109,4 +110,5 @@ def run_dataset_rules(task: Task, rows: list[dict]) -> None:
             if len(group) > 1:
                 for r in group:
                     r.setdefault("violations", []).append(
-                        f"{f.name}: failed 'unique' (value {val!r} appears {len(group)}x)")
+                        f"{f.name}: failed 'unique' (value {val!r} appears {len(group)}x)"
+                    )

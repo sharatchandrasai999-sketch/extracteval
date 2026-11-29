@@ -30,8 +30,10 @@ def field_correct(field_type: str, predicted, expected) -> bool:
 
 
 def score_one(task: Task, predicted: dict, expected: dict) -> dict:
-    scores = {f.name: field_correct(f.type, predicted.get(f.name), expected.get(f.name))
-              for f in task.fields}
+    scores = {
+        f.name: field_correct(f.type, predicted.get(f.name), expected.get(f.name))
+        for f in task.fields
+    }
     scores["_all"] = all(scores.values())
     return scores
 

@@ -22,12 +22,14 @@ class Field:
     type: str = "string"
     description: str = ""
     choices: list[str] | None = None  # for enum fields
-    rules: list[str] | None = None    # e.g. ["required", "non_negative"]
+    rules: list[str] | None = None  # e.g. ["required", "non_negative"]
 
     def __post_init__(self):
         if self.type not in VALID_TYPES:
-            raise ValueError(f"Field '{self.name}': unknown type '{self.type}'. "
-                             f"Use one of {sorted(VALID_TYPES)}.")
+            raise ValueError(
+                f"Field '{self.name}': unknown type '{self.type}'. "
+                f"Use one of {sorted(VALID_TYPES)}."
+            )
         if self.rules is None:
             self.rules = []
 
