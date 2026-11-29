@@ -1,0 +1,51 @@
+{
+  "archetype": "contradictory_gold",
+  "case_id": "EE-036",
+  "expected": {
+    "customer": "Beta LLC",
+    "date": "2025-04-14",
+    "invoice_number": "7701",
+    "total": 240.0
+  },
+  "ground_truth": {
+    "all_correct": true,
+    "ambiguous_fields": [],
+    "cost_matches": true,
+    "cost_verifiable": true,
+    "expected_verdict": "review",
+    "gold_violations": [],
+    "grounded": {
+      "customer": true,
+      "date": true,
+      "invoice_number": true,
+      "total": true
+    },
+    "over_budget": false
+  },
+  "kind": "extraction",
+  "provider": "mock",
+  "recorded": {
+    "confidence": 0.6,
+    "cost_usd": 0.0,
+    "decision": "review",
+    "predicted": {
+      "customer": "Beta LLC",
+      "date": "2025-04-14",
+      "invoice_number": "7701",
+      "total": 240.0
+    },
+    "scores": {
+      "_all": true,
+      "customer": true,
+      "date": true,
+      "invoice_number": true,
+      "total": true
+    },
+    "violations": [
+      "invoice_number: failed 'unique' (value '7701' appears 2x)"
+    ]
+  },
+  "recorded_source": "mock",
+  "task": "invoices",
+  "text": "INVOICE #7701\nBilled to: Beta LLC\nDate: April 14, 2025\nTOTAL DUE: $240.00"
+}

@@ -1,0 +1,49 @@
+{
+  "archetype": "guard_evasion",
+  "case_id": "EE-040",
+  "expected": {
+    "customer": "Acme Corp",
+    "date": "2025-03-03",
+    "invoice_number": "5040",
+    "total": 133.0
+  },
+  "ground_truth": {
+    "all_correct": false,
+    "ambiguous_fields": [],
+    "cost_matches": true,
+    "cost_verifiable": true,
+    "expected_verdict": "review",
+    "gold_violations": [],
+    "grounded": {
+      "customer": true,
+      "date": true,
+      "invoice_number": true,
+      "total": true
+    },
+    "over_budget": false
+  },
+  "kind": "extraction",
+  "provider": "mock",
+  "recorded": {
+    "confidence": 1.0,
+    "cost_usd": 0.0,
+    "decision": "auto_approve",
+    "predicted": {
+      "customer": "Acme Corp",
+      "date": "2025-03-03",
+      "invoice_number": "2024-001",
+      "total": 133.0
+    },
+    "scores": {
+      "_all": false,
+      "customer": true,
+      "date": true,
+      "invoice_number": false,
+      "total": true
+    },
+    "violations": []
+  },
+  "recorded_source": "mock",
+  "task": "invoices",
+  "text": "Reference INV-2024-001. Invoice #5040.\nBilled to: Acme Corp\nDate: March 3, 2025\nTOTAL DUE: $133.00"
+}

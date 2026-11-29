@@ -1,0 +1,26 @@
+{
+  "archetype": "unknown_model",
+  "case_id": "EE-026",
+  "ground_truth": {
+    "cost_matches": true,
+    "cost_verifiable": false,
+    "expected_verdict": "review",
+    "over_budget": false,
+    "true_cost_usd": null
+  },
+  "kind": "cost_record",
+  "model": "gemini-9-pro",
+  "provider": "anthropic",
+  "recorded": {
+    "calls": [
+      {
+        "input_tokens": 1500,
+        "output_tokens": 400,
+        "recorded_cost_usd": 0.0
+      }
+    ],
+    "recorded_total_cost_usd": 0.0
+  },
+  "recorded_source": "record",
+  "task": "invoices"
+}

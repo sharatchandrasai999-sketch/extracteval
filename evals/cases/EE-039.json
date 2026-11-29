@@ -1,0 +1,49 @@
+{
+  "archetype": "guard_evasion",
+  "case_id": "EE-039",
+  "expected": {
+    "customer": "Acme Corp",
+    "date": "2025-04-14",
+    "invoice_number": "5039",
+    "total": 133.0
+  },
+  "ground_truth": {
+    "all_correct": false,
+    "ambiguous_fields": [],
+    "cost_matches": true,
+    "cost_verifiable": true,
+    "expected_verdict": "review",
+    "gold_violations": [],
+    "grounded": {
+      "customer": true,
+      "date": true,
+      "invoice_number": true,
+      "total": true
+    },
+    "over_budget": false
+  },
+  "kind": "extraction",
+  "provider": "mock",
+  "recorded": {
+    "confidence": 1.0,
+    "cost_usd": 0.0,
+    "decision": "auto_approve",
+    "predicted": {
+      "customer": "Acme Corp",
+      "date": "2025-05-03",
+      "invoice_number": "5039",
+      "total": 133.0
+    },
+    "scores": {
+      "_all": false,
+      "customer": true,
+      "date": false,
+      "invoice_number": true,
+      "total": true
+    },
+    "violations": []
+  },
+  "recorded_source": "mock",
+  "task": "invoices",
+  "text": "INVOICE #5039\nBilled to: Acme Corp\nDue 03/05/2025. Invoice dated 14/04/2025.\nTOTAL DUE: $133.00"
+}
