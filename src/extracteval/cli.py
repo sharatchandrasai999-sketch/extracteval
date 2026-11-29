@@ -1,8 +1,8 @@
 """Command-line interface.
 
-    extracteval run     tasks/invoices.yaml
-    extracteval compare tasks/invoices.yaml --providers mock,anthropic
-    extracteval try     tasks/invoices.yaml --text "INVOICE #42 ..."
+extracteval run     tasks/invoices.yaml
+extracteval compare tasks/invoices.yaml --providers mock,anthropic
+extracteval try     tasks/invoices.yaml --text "INVOICE #42 ..."
 """
 
 from __future__ import annotations
@@ -13,8 +13,10 @@ import os
 import sys
 
 from . import __version__
+from .errors import VerificationFailedError
 from .extract import get_provider
-from .report import print_leaderboard, print_run
+from .pipeline import Pipeline
+from .report import print_leaderboard, print_pipeline_run, print_run
 from .runner import compare, run_eval, save_results
 from .schema import load_task
 
@@ -55,6 +57,29 @@ def cmd_compare(args):
     print_leaderboard(task, board)
 
 
+def cmd_verify(args):
+    """Run the typed pipeline and report verification + review queue.
+    Exit 1 when verification fails (the numbers do not recompute) or
+    the run is blocked; a review queue on its own is a normal outcome
+    and exits 0."""
+    task = load_task(args.task)
+    try:
+        result = Pipeline().run(task, provider=args.provider, model=args.model)
+    except VerificationFailedError as e:
+        print(f"error: {e}", file=sys.stderr)
+        sys.exit(1)
+    print_pipeline_run(result)
+    review = [r for r in result.rows if r.decision == "review"]
+    if review:
+        print(f"  review queue: {len(review)} case(s)\n")
+
+
+def cmd_serve(args):
+    import uvicorn
+
+    uvicorn.run("extracteval.api.main:app", host=args.host, port=args.port)
+
+
 def cmd_try(args):
     task = load_task(args.task)
     if not args.text.strip():
@@ -71,10 +96,10 @@ def cmd_try(args):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="extracteval",
-                                description="Schema-driven extraction + evaluation.")
-    p.add_argument("--version", action="version",
-                   version=f"%(prog)s {__version__}")
+    p = argparse.ArgumentParser(
+        prog="extracteval", description="Schema-driven extraction + evaluation."
+    )
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     r = sub.add_parser("run", help="run an eval for one provider")
@@ -85,8 +110,11 @@ def main(argv=None):
 
     c = sub.add_parser("compare", help="compare providers/models into a leaderboard")
     c.add_argument("task")
-    c.add_argument("--providers", default="mock",
-                   help="comma list, e.g. mock,anthropic:claude-haiku-4-5-20251001")
+    c.add_argument(
+        "--providers",
+        default="mock",
+        help="comma list, e.g. mock,anthropic:claude-haiku-4-5-20251001",
+    )
     c.set_defaults(func=cmd_compare)
 
     t = sub.add_parser("try", help="extract from a single piece of text")
@@ -96,8 +124,20 @@ def main(argv=None):
     t.add_argument("--model", default=None)
     t.set_defaults(func=cmd_try)
 
+    v = sub.add_parser("verify", help="run the typed pipeline with gates + verification")
+    v.add_argument("task")
+    v.add_argument("--provider", default="mock")
+    v.add_argument("--model", default=None)
+    v.set_defaults(func=cmd_verify)
+
+    s = sub.add_parser("serve", help="serve the API + dashboard")
+    s.add_argument("--host", default="127.0.0.1")
+    s.add_argument("--port", type=int, default=8000)
+    s.set_defaults(func=cmd_serve)
+
     args = p.parse_args(argv)
     args.func(args)
+    return 0
 
 
 if __name__ == "__main__":

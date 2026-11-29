@@ -31,8 +31,14 @@ PRICES = {
 
 
 def _build_prompt(text: str, task: Task) -> str:
-    lines = [("Extract the following fields and return ONLY a JSON object "
-              "(no prose, no markdown fences)."), "", "Fields:"]
+    lines = [
+        (
+            "Extract the following fields and return ONLY a JSON object "
+            "(no prose, no markdown fences)."
+        ),
+        "",
+        "Fields:",
+    ]
     for f in task.fields:
         hint = {
             "date": " (normalize to YYYY-MM-DD)",
@@ -59,7 +65,8 @@ def anthropic_provider(text: str, task: Task, model: str = "claude-haiku-4-5-202
     client = anthropic.Anthropic()
     t0 = time.time()
     resp = client.messages.create(
-        model=model, max_tokens=400,
+        model=model,
+        max_tokens=400,
         messages=[{"role": "user", "content": _build_prompt(text, task)}],
     )
     latency = time.time() - t0
@@ -83,11 +90,16 @@ def heuristic(*task_names):
         for name in task_names:
             _HEURISTICS[name] = fn
         return fn
+
     return deco
 
 
-_MONTHS = {m: i for i, m in enumerate(
-    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+_MONTHS = {
+    m: i
+    for i, m in enumerate(
+        ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1
+    )
+}
 
 
 def _guess_date(text):
@@ -107,39 +119,56 @@ def _guess_date(text):
     return None
 
 
-_SUFFIX = (r"(?:LLC|Inc|Ltd|Co|Corp|Group|Industries|Holdings|Partners|"
-           r"Systems|Foods|Traders|Labs|Enterprises)")
+_SUFFIX = (
+    r"(?:LLC|Inc|Ltd|Co|Corp|Group|Industries|Holdings|Partners|"
+    r"Systems|Foods|Traders|Labs|Enterprises)"
+)
 
 
 @heuristic("invoices", "invoices_demo")
 def _invoices(text):
     inv = None
-    m = re.search(r"(?:invoice|inv|receipt|bill ref|ref|no\.?|number)\b[#:\s.\-]*"
-                  r"([A-Za-z]?[\-]?\d[A-Za-z0-9\-]*)", text, re.IGNORECASE)
+    m = re.search(
+        r"(?:invoice|inv|receipt|bill ref|ref|no\.?|number)\b[#:\s.\-]*"
+        r"([A-Za-z]?[\-]?\d[A-Za-z0-9\-]*)",
+        text,
+        re.IGNORECASE,
+    )
     if m:
         inv = m.group(1).lstrip("#")
-    elif (m := re.search(r"#\s*([A-Za-z0-9\-]*\d[A-Za-z0-9\-]*)", text)):
+    elif m := re.search(r"#\s*([A-Za-z0-9\-]*\d[A-Za-z0-9\-]*)", text):
         inv = m.group(1)
 
     cust = None
-    for pat in [r"billed to[:\s]+([A-Za-z0-9 .&]+)",
-                r"customer\s*\.*[:\s]+([A-Za-z][A-Za-z0-9 .&]+)",
-                rf"for\s+([A-Z][A-Za-z0-9 .&]*?{_SUFFIX})\b",
-                rf"\b([A-Z][A-Za-z0-9 .&]*?{_SUFFIX})\b"]:
-        if (m := re.search(pat, text)):
+    for pat in [
+        r"billed to[:\s]+([A-Za-z0-9 .&]+)",
+        r"customer\s*\.*[:\s]+([A-Za-z][A-Za-z0-9 .&]+)",
+        rf"for\s+([A-Z][A-Za-z0-9 .&]*?{_SUFFIX})\b",
+        rf"\b([A-Z][A-Za-z0-9 .&]*?{_SUFFIX})\b",
+    ]:
+        if m := re.search(pat, text):
             cust = m.group(1).strip().rstrip(".").strip()
             break
 
     total = None
-    for kw in ["grand total", "total due", "total amount due", "amount payable",
-               "total outstanding", "balance", "you owe", "total", "amount", "$"]:
+    for kw in [
+        "grand total",
+        "total due",
+        "total amount due",
+        "amount payable",
+        "total outstanding",
+        "balance",
+        "you owe",
+        "total",
+        "amount",
+        "$",
+    ]:
         idx = text.lower().rfind(kw)
         if idx != -1 and (m := re.search(r"\$?\s*([\d,]+(?:\.\d{1,2})?)", text[idx:])):
             total = float(m.group(1).replace(",", ""))
             break
 
-    return {"invoice_number": inv, "customer": cust,
-            "date": _guess_date(text), "total": total}
+    return {"invoice_number": inv, "customer": cust, "date": _guess_date(text), "total": total}
 
 
 def _noisy_oracle(text, task: Task, expected: dict | None):

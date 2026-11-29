@@ -27,19 +27,23 @@ def run_eval(task: Task, provider: str = "mock", model: str | None = None) -> di
         if provider == "mock":
             predicted, cost, latency = fn(case["text"], task, case.get("expected"))
         elif provider == "anthropic":
-            predicted, cost, latency = fn(case["text"], task,
-                                          model or "claude-haiku-4-5-20251001")
+            predicted, cost, latency = fn(case["text"], task, model or "claude-haiku-4-5-20251001")
         else:
             predicted, cost, latency = fn(case["text"], task)
         total_cost += cost
         total_latency += latency
         violations = validate_row(task, predicted)
-        rows.append({
-            "id": case["id"], "predicted": predicted, "expected": case["expected"],
-            "scores": score_one(task, predicted, case["expected"]),
-            "violations": violations,
-            "cost": cost, "latency": round(latency, 4),
-        })
+        rows.append(
+            {
+                "id": case["id"],
+                "predicted": predicted,
+                "expected": case["expected"],
+                "scores": score_one(task, predicted, case["expected"]),
+                "violations": violations,
+                "cost": cost,
+                "latency": round(latency, 4),
+            }
+        )
 
     # Dataset-level rules (e.g. unique) may add more violations.
     run_dataset_rules(task, rows)
@@ -50,14 +54,21 @@ def run_eval(task: Task, provider: str = "mock", model: str | None = None) -> di
 
     metrics = aggregate(task, rows)
     metrics.update(routing_summary(rows))
-    label = model if (provider == "anthropic" and model) else \
-        ("claude-haiku-4-5-20251001" if provider == "anthropic" else "mock-baseline")
-    metrics.update({
-        "task": task.name, "provider": provider, "model": label,
-        "total_cost_usd": round(total_cost, 6),
-        "avg_latency_s": round(total_latency / max(len(rows), 1), 4),
-        "timestamp": datetime.now(UTC).isoformat(timespec="seconds"),
-    })
+    label = (
+        model
+        if (provider == "anthropic" and model)
+        else ("claude-haiku-4-5-20251001" if provider == "anthropic" else "mock-baseline")
+    )
+    metrics.update(
+        {
+            "task": task.name,
+            "provider": provider,
+            "model": label,
+            "total_cost_usd": round(total_cost, 6),
+            "avg_latency_s": round(total_latency / max(len(rows), 1), 4),
+            "timestamp": datetime.now(UTC).isoformat(timespec="seconds"),
+        }
+    )
     return {"metrics": metrics, "rows": rows}
 
 

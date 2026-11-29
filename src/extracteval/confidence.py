@@ -29,8 +29,8 @@ REJECT = "reject"
 AUTO_THRESHOLD = 0.90
 REVIEW_THRESHOLD = 0.20
 
-MISSING_PENALTY = 0.25      # per empty field
-VIOLATION_PENALTY = 0.40    # per validation violation
+MISSING_PENALTY = 0.25  # per empty field
+VIOLATION_PENALTY = 0.40  # per validation violation
 
 
 def score_confidence(task: Task, predicted: dict, violations: list[str]) -> float:
@@ -43,9 +43,12 @@ def score_confidence(task: Task, predicted: dict, violations: list[str]) -> floa
     return round(max(0.0, min(1.0, score)), 3)
 
 
-def route(confidence: float, violations: list[str],
-          auto_threshold: float = AUTO_THRESHOLD,
-          review_threshold: float = REVIEW_THRESHOLD) -> str:
+def route(
+    confidence: float,
+    violations: list[str],
+    auto_threshold: float = AUTO_THRESHOLD,
+    review_threshold: float = REVIEW_THRESHOLD,
+) -> str:
     # Clean and confident -> auto-approve. Nothing with a violation is ever
     # silently auto-approved.
     if confidence >= auto_threshold and not violations:
