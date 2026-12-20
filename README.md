@@ -16,6 +16,20 @@ extracteval try     tasks/invoices.yaml --text "INVOICE #42 for Acme, 3 Mar 2025
 Runs out of the box with **no API key** via an offline provider, so anyone can
 clone it and see real numbers in one command.
 
+| | |
+|---|---|
+| ▶️ **Live demo** | [sharatchandrasai999-sketch.github.io/extracteval](https://sharatchandrasai999-sketch.github.io/extracteval/) (runs this repo's real Python code in your browser) |
+| 🎬 **Video** | [demo.mp4](demo.mp4), a real terminal run with the mock provider |
+| 💻 **Code** | this repo, `src/extracteval/` |
+| 📏 **Proof** | `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` |
+
+| Production benchmark | Baseline | ExtractEval |
+|---|---|---|
+| Accuracy | 50.9% | **100%** |
+| Errors escaped to auto-approval | 27 | **0** |
+| Approved spend | $2.48114 | **$0.00376** |
+| Tests | | **90 passing** |
+
 > **Production rebuild complete** (Nov 2026): all five phases done.
 > Baseline 50.9% accuracy with 27 errors escaped vs the optimised
 > pipeline at 100% with 0 escaped; approved spend $2.48114 down to
@@ -33,7 +47,7 @@ A real terminal run with the mock provider, no API key:
 
 ![ExtractEval demo video](demo.mp4)
 
-Or try it live in your browser, no install: [portfolio demos](https://sharatchandrasai999-sketch.github.io/#demos)
+Or try it live in your browser, no install: [ExtractEval live demo](https://sharatchandrasai999-sketch.github.io/extracteval/)
 
 
 ---
@@ -50,13 +64,27 @@ swappable function. The scorer reads field *types* from the schema and compares
 accordingly. So the same harness evaluates invoices today and resumes tomorrow,
 and ranks any set of models on accuracy, cost, and latency.
 
+```mermaid
+flowchart LR
+    T[tasks/*.yaml] --> S[Schema<br/>typed fields + rules]
+    G[data/*.jsonl<br/>gold labels] --> R[Runner]
+    P[Providers<br/>mock / anthropic / your model] --> R
+    S --> R
+    R --> SC[Type-aware scorer]
+    SC --> M[Per-field accuracy,<br/>cost, latency, leaderboard]
+    R --> SV{Supervisor<br/>confidence + rules}
+    SV -- confident + valid --> A[auto_approve]
+    SV -- unsure --> RV[review by a person]
+    SV -- rule broken --> RJ[reject]
 ```
-            tasks/*.yaml  ──►  schema (typed fields)
-                                   │
-   data/*.jsonl (gold)  ──►  runner  ──►  type-aware scorer  ──►  metrics
-                                   ▲
-              providers: mock | anthropic | (your model)
-```
+
+| Step | What happens |
+|---|---|
+| 1. Define | a YAML task names the fields, their types and validation rules |
+| 2. Extract | any provider (offline mock, Anthropic, your own) fills the schema |
+| 3. Score | type-aware comparison: numbers numerically, dates normalized, strings case-folded |
+| 4. Supervise | confidence score plus rules decide `auto_approve`, `review` or `reject` |
+| 5. Compare | `compare` ranks providers on accuracy, cost and latency |
 
 ## What you get
 
@@ -96,7 +124,7 @@ supervisor, and more workers need more supervision, not less.
 
 ```bash
 pip install -e ".[dev,app]"     # or: make install
-make test                       # 24 passing tests
+make test                       # 90 passing tests
 extracteval run tasks/invoices.yaml
 streamlit run src/extracteval/app.py
 ```
