@@ -1,5 +1,7 @@
 # 🧪 ExtractEval
 
+[![CI](https://github.com/sharatchandrasai999-sketch/extracteval/actions/workflows/ci.yml/badge.svg)](https://github.com/sharatchandrasai999-sketch/extracteval/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![License](https://img.shields.io/github/license/sharatchandrasai999-sketch/extracteval)
+
 **A schema-driven framework for structured extraction *and* its evaluation.**
 Define an extraction task in a YAML file — fields, types, and a labeled dataset —
 and get extraction, type-aware scoring, a multi-model leaderboard, a CLI, and a
